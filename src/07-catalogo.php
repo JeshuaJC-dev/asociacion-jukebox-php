@@ -1,42 +1,7 @@
 <?php
-// Colección de canciones (array de arrays asociativos)
-$songs = [
-    [
-        'id' => 1,
-        'title' => 'Sesión de prueba',
-        'artist' => 'Grupo del aula',
-        'category' => 'electronica',
-        'duration' => 185,
-        'src' => 'audio/demo-01.mp3',
-    ],
-    [
-        'id' => 2,
-        'title' => 'Riff del amanecer',
-        'artist' => 'Los Rockeros',
-        'category' => 'rock',
-        'duration' => 230,
-        'src' => 'audio/demo-02.mp3',
-    ],
-    [
-        'id' => 3,
-        'title' => 'Viaje interestelar',
-        'artist' => 'Orquesta Sintética',
-        'category' => 'bandas-sonoras',
-        'duration' => 295,
-        'src' => 'audio/demo-01.mp3',
-    ],
-    [
-        'id' => 4,
-        'title' => 'Noche de sintetizadores',
-        'artist' => 'Beat Maker',
-        'category' => 'electronica',
-        'duration' => 140,
-        'src' => 'audio/demo-02.mp3',
-    ],
-];
-
-// Prueba de catálogo vacío: descomentar la siguiente línea para comprobar el caso límite:
-// $songs = [];
+// Carga la biblioteca de funciones y la colección de datos iniciales
+require_once __DIR__ . '/lib/canciones.php';
+$songs = require __DIR__ . '/lib/catalogo-inicial.php';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -57,7 +22,7 @@ $songs = [
                     <h2><?= htmlspecialchars($song['title'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></h2>
                     <p><strong>Artista:</strong> <?= htmlspecialchars($song['artist'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
                     <p><strong>Categoría:</strong> <?= htmlspecialchars($song['category'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
-                    <p><strong>Duración:</strong> <?= (int)$song['duration'] ?> segundos</p>
+                    <p><strong>Duración:</strong> <?= htmlspecialchars(duracionLegible($song['duration']), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
                     <p><small>ID único: <?= (int)$song['id'] ?> | Archivo: <?= htmlspecialchars($song['src'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></small></p>
                 </article>
             <?php endforeach; ?>
