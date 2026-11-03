@@ -1,0 +1,11 @@
+# Entornos y datos privados locales
+.env
+docker/.env
+docker/data/
+data/
+
+# Archivos de sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
