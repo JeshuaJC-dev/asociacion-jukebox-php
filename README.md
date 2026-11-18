@@ -1,6 +1,6 @@
-# Jukebox Musical - Práctica Acumulativa DWES (RA1)
+# Jukebox Musical - Práctica Acumulativa DWES (RA1 y RA2)
 
-Aplicación web desarrollada en **PHP 8.5** para la gestión y reproducción musical de un Jukebox asociativo, desarrollada de forma incremental y desplegada en contenedores **Docker**.
+Aplicación web desarrollada en **PHP 8.5** para la gestión y reproducción musical de un Jukebox asociativo, desarrollada de forma incremental y desplegada en contenedores **Docker**, con soporte para CRUD clásico y gestión dinámica asíncrona mediante **AJAX (Fetch API)**.
 
 ---
 
@@ -33,17 +33,20 @@ asociacion-jukebox-php/
     │   ├── canciones.json
     │   └── usuarios.json
     └── src/                  # Aplicación de producción (CRUD, Auth, API, Reproductor)
-        ├── api/              # Endpoint REST privado (canciones.php)
+        ├── api/              # Endpoints REST privados
+        │   ├── canciones.php # Endpoint plano para el reproductor Howler
+        │   └── catalogo.php  # Endpoint estructurado para el CRUD AJAX
         ├── audio/            # Archivos de audio locales autorizados
         ├── lib/              # Módulos: sesion.php, almacen-json.php, acceso.php, canciones.php
-        ├── scripts/          # Lógica JavaScript y reproductor Jukebox
+        ├── scripts/          # Lógica JavaScript: jukebox.js y catalogo-ajax.js
         ├── login.php         # Autenticación con password_verify
         ├── register.php      # Registro seguro con password_hash
         ├── home.php          # Panel privado con reproductor Howler.js integrado
-        ├── canciones.php     # Gestión y listado del catálogo (CRUD)
-        ├── cancion-nueva.php # Alta de pista con ID autoincremental
-        ├── cancion-editar.php# Modificación por ID estable
-        └── cancion-eliminar.php# Borrado exclusivo por POST con array_values
+        ├── canciones.php     # Gestión clásica del catálogo (con recarga)
+        ├── canciones-ajax.php# Nueva gestión dinámica asíncrona del catálogo (AJAX)
+        ├── cancion-nueva.php # Alta clásica de pista
+        ├── cancion-editar.php# Modificación clásica por ID
+        └── cancion-eliminar.php# Borrado clásico por POST
 ```
 
 ---
@@ -93,8 +96,10 @@ docker compose up -d
 | **Registro** | [http://localhost:8091/register.php](http://localhost:8091/register.php) | Alta de nueva cuenta de prueba. |
 | **Inicio de sesión** | [http://localhost:8091/login.php](http://localhost:8091/login.php) | Verificación de credenciales con regeneración de sesión. |
 | **Home y Jukebox** | [http://localhost:8091/home.php](http://localhost:8091/home.php) | Reproductor interactivo integrado con Howler.js y API REST. |
-| **Administración CRUD** | [http://localhost:8091/canciones.php](http://localhost:8091/canciones.php) | Consultar, añadir, editar y eliminar canciones. |
-| **Endpoint API** | [http://localhost:8091/api/canciones.php](http://localhost:8091/api/canciones.php) | Catálogo en formato JSON protegido por sesión (`401` si falta). |
+| **Gestión AJAX (RA2)** | [http://localhost:8091/canciones-ajax.php](http://localhost:8091/canciones-ajax.php) | Gestión reactiva de canciones sin recargas (Fetch API). |
+| **Catálogo Clásico** | [http://localhost:8091/canciones.php](http://localhost:8091/canciones.php) | Consultar, añadir, editar y eliminar con recargas POST. |
+| **API Reproductor** | [http://localhost:8091/api/canciones.php](http://localhost:8091/api/canciones.php) | Catálogo en lista JSON plano para Howler.js. |
+| **API CRUD AJAX** | [http://localhost:8091/api/catalogo.php](http://localhost:8091/api/catalogo.php) | Endpoint REST JSON estructurado para operaciones CRUD. |
 
 ---
 

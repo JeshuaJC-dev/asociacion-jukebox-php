@@ -29,7 +29,7 @@ try {
 <body>
     <header>
         <h1>Administración del Catálogo Musical</h1>
-        <p>Usuario activo: <strong><?= htmlspecialchars($_SESSION['alias'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong> | <a href="home.php">Ir a la Home</a></p>
+        <p>Usuario activo: <strong><?= htmlspecialchars($_SESSION['alias'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong> | <a href="home.php">Ir a la Home</a> | <a href="canciones-ajax.php" style="color: #198754; font-weight: bold;">⚡ Ir a Gestión AJAX</a></p>
     </header>
 
     <main>

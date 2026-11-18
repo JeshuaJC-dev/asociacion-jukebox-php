@@ -27,7 +27,8 @@ require_once __DIR__ . '/lib/acceso.php';
                 <small>Autenticado como: <strong><?= htmlspecialchars($_SESSION['alias'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></strong></small>
             </div>
             <div>
-                <a href="canciones.php" style="margin-right: 15px; font-weight: bold; text-decoration: none; color: #0275d8;">⚙ Administrar Catálogo</a>
+                <a href="canciones-ajax.php" style="margin-right: 15px; font-weight: bold; text-decoration: none; color: #198754;">⚡ Gestión AJAX</a>
+                <a href="canciones.php" style="margin-right: 15px; font-weight: bold; text-decoration: none; color: #0275d8;">⚙ Catálogo Clásico</a>
                 <form method="post" action="logout.php" style="display: inline;">
                     <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
                     <button type="submit" style="padding: 6px 12px; background: #d9534f; color: white; border: none; border-radius: 4px; cursor: pointer;">Cerrar sesión</button>
